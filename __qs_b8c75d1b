@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecionando...</title>
+  <meta http-equiv="refresh" content="0;url=./servicos/patologia-da-mama">
+  <script type="text/javascript">
+    window.location.replace("./servicos/patologia-da-mama");
+  </script>
+</head>
+<body>
+  <p>Você está sendo redirecionado para <a href="./servicos/patologia-da-mama">./servicos/patologia-da-mama</a>...</p>
+</body>
+</html>

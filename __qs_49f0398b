@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecionando...</title>
+  <meta http-equiv="refresh" content="0;url=./servicos/cirurgia-de-tratamento-de-incontinencia-urinaria-sling">
+  <script type="text/javascript">
+    window.location.replace("./servicos/cirurgia-de-tratamento-de-incontinencia-urinaria-sling");
+  </script>
+</head>
+<body>
+  <p>Você está sendo redirecionado para <a href="./servicos/cirurgia-de-tratamento-de-incontinencia-urinaria-sling">./servicos/cirurgia-de-tratamento-de-incontinencia-urinaria-sling</a>...</p>
+</body>
+</html>
