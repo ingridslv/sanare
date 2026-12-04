@@ -8,10 +8,10 @@
 	>
 
 <channel>
-	<title>My Blog</title>
+	<title>Sanare Mulher</title>
 	<atom:link href="https://teste.medicalshopping.com.br/feed/" rel="self" type="application/rss+xml" />
 	<link>https://teste.medicalshopping.com.br</link>
-	<description>My WordPress Blog</description>
+	<description>Clínica especializada em saúde feminina, com cuidado pautado na ciência, na segurança e no acolhimento.</description>
 	<lastBuildDate>Tue, 24 Mar 2026 20:39:32 +0000</lastBuildDate>
 	<language>pt-BR</language>
 	<sy:updatePeriod>

@@ -1,24 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Página Não Encontrada</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada | Sanare Mulher</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon-sanare.svg">
+  <link rel="stylesheet" href="/titulos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f8fafc; color: #1e293b; text-align: center; }
-    .card { background: white; padding: 2.5rem; border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); max-width: 450px; }
-    h1 { font-size: 4rem; margin: 0; color: #3b82f6; }
-    p { color: #64748b; margin: 1rem 0 1.5rem; }
-    a { display: inline-block; background: #3b82f6; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; }
-    a:hover { background: #2563eb; }
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      min-height:100vh;
+      min-height:100svh;
+      margin:0;
+      padding:24px;
+      display:grid;
+      place-items:center;
+      background:#65052f url("/wp-content/uploads/2026/12/Ondas-Luminosas-em-Gradiente-Magenta.png") center / cover no-repeat;
+      color:#290E10;
+      font:400 16px/1.55 "DM Sans", sans-serif;
+    }
+
+    main{
+      width:min(100%, 540px);
+      padding:clamp(28px, 6vw, 52px);
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:28px;
+      background:#fff8fa;
+      box-shadow:0 24px 70px rgba(41,14,16,.25);
+      text-align:center;
+    }
+
+    .marca{
+      display:block;
+      margin:0 auto 18px;
+      border-radius:50%;
+    }
+
+    .codigo{
+      display:inline-block;
+      margin:0 0 10px;
+      padding:3px 12px;
+      border-radius:30px;
+      background:#f5e1e9;
+      color:#8C073F;
+      font-weight:600;
+    }
+
+    h1{
+      margin:0;
+      color:#8C073F;
+      font:400 clamp(32px, 6vw, 46px)/1.07 "Awaking Regular", Georgia, serif;
+    }
+
+    .mensagem{
+      max-width:34ch;
+      margin:16px auto 28px;
+      color:#524148;
+    }
+
+    .inicio{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:10px 20px;
+      border-radius:8px;
+      background:#8C073F;
+      color:#fff;
+      font-weight:600;
+      text-decoration:none;
+    }
+
+    .inicio:is(:hover,:focus-visible){
+      background:#C02665;
+    }
+
+    .inicio:focus-visible{
+      outline:2px solid #8C073F;
+      outline-offset:4px;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>404</h1>
-    <h2>Página não encontrada</h2>
-    <p>O conteúdo que você procurava não existe ou foi movido para outro local.</p>
-    <a href="/">Voltar para a Página Inicial</a>
-  </div>
+  <main>
+    <img class="marca" src="/favicon-sanare.svg" width="64" height="64" alt="Sanare Mulher">
+    <p class="codigo">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p class="mensagem">A página que você procura pode ter sido movida ou removida.</p>
+    <a class="inicio" href="/">Voltar à página inicial</a>
+  </main>
 </body>
 </html>
