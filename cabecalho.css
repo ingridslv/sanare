@@ -100,3 +100,6 @@
         padding:10px clamp(9px, 1vw, 16px);
     }
 }
+.elementor-location-header .e--pointer-underline .elementor-item::after{
+    border-radius:999px;
+}
