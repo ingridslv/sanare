@@ -811,49 +811,77 @@ a.sanare-pill:focus-visible{
 @media (min-width:768px) and (max-width:1024px){
     #banner{
         --min-height:0;
-        --padding-top:0px;
-        --padding-left:clamp(28px, 4vw, 44px);
-        --padding-right:clamp(24px, 3vw, 36px);
+        --padding-top:clamp(28px, 4vw, 42px);
+        --padding-bottom:0px;
+        --padding-left:24px;
+        --padding-right:24px;
+        position:relative;
+        overflow:hidden;
     }
 
     #banner > .e-con-inner{
         display:grid;
-        grid-template-columns:minmax(0, 5fr) minmax(0, 4fr);
-        align-items:end;
-        gap:clamp(12px, 2vw, 24px);
+        grid-template-columns:minmax(0,1fr);
+        justify-items:center;
+        gap:clamp(24px, 3.7vw, 40px);
     }
 
     #banner .elementor-element-08c1aad{
         --width:100%;
-        --gap:16px;
-        align-self:center;
-        padding:clamp(44px, 6vw, 68px) 0;
+        max-width:790px;
+        margin:0;
+        padding:0;
+        text-align:center;
     }
 
-    #banner .elementor-element-cdcde37{
+    #banner .sanare-hero-redesign h1{
+        max-width:760px;
+        margin-inline:auto;
+        font-size:clamp(44px, 6.1vw, 61px);
+        line-height:1.02;
+    }
+
+    #banner .sanare-hero-description{
+        max-width:690px;
+        margin:22px auto 28px;
+        font-size:clamp(18px, 2.45vw, 24px);
+        line-height:1.35;
+    }
+
+    #banner .sanare-hero-buttons{
+        justify-content:center;
+        flex-wrap:nowrap;
+        gap:clamp(16px, 3vw, 30px);
+    }
+
+    #banner .sanare-hero-buttons a{
+        width:clamp(244px, 32vw, 350px);
+        min-height:clamp(54px, 7vw, 70px);
+        font-size:clamp(16px, 2.12vw, 21px);
+    }
+
+    #banner .sanare-hero-benefits{
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:0;
+        width:min(100%, 680px);
+        margin:clamp(26px, 4vw, 40px) auto 0;
+        font-size:clamp(15px, 1.95vw, 19px);
         text-align:left;
     }
 
-    #banner .elementor-element-cdcde37 .elementor-heading-title{
-        font-size:clamp(32px, 4.2vw, 44px);
-        line-height:1.08;
+    #banner .sanare-hero-benefits li{
+        justify-content:center;
+        padding-inline:12px;
     }
 
-    #banner .elementor-element-68cbb46{
-        font-size:clamp(14px, 1.6vw, 16px);
-        line-height:1.6;
-    }
-
-    #banner .elementor-element-68cbb46 > .elementor-widget-container{
-        padding:0;
-    }
-
-    #banner .elementor-element-68cbb46 p{
-        margin:0;
+    #banner .sanare-hero-benefits li + li{
+        border-left:1px solid rgba(255,201,213,.32);
     }
 
     #banner .elementor-element-fc338a6{
         --width:100%;
+        max-width:min(78%, 695px);
         padding:0;
     }
 
@@ -861,6 +889,17 @@ a.sanare-pill:focus-visible{
         display:block;
         width:100%;
         height:auto;
+    }
+
+    #banner::after{
+        content:"";
+        position:absolute;
+        z-index:2;
+        inset:auto 0 0;
+        height:clamp(80px, 15vw, 150px);
+        background:linear-gradient(155deg,#85033b 15%,#bd1e60 62%,#780431);
+        clip-path:polygon(0 24%, 10% 41%, 20% 62%, 30% 78%, 40% 87%, 50% 84%, 60% 70%, 70% 51%, 80% 29%, 90% 12%, 100% 7%, 100% 100%, 0 100%);
+        pointer-events:none;
     }
 }
 
@@ -1135,7 +1174,7 @@ a.sanare-pill:focus-visible{
 		<div class="elementor-element elementor-element-fc338a6 e-con-full e-flex e-con e-child" data-id="fc338a6" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-d434b84 elementor-hidden-desktop elementor-widget elementor-widget-image" data-id="d434b84" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<img decoding="async" width="540" height="480" src="./wp-content/uploads/2026/12/png-inicio.png" class="attachment-large size-large wp-image-399" alt="" srcset="./wp-content/uploads/2026/12/png-inicio.png 540w, ./wp-content/uploads/2026/12/png-inicio-300x267.png 300w" sizes="(max-width: 540px) 100vw, 540px">															</div>
+															<img decoding="async" width="540" height="480" src="./wp-content/uploads/2026/12/png-inicio.png" class="attachment-large size-large wp-image-399" alt="" srcset="./wp-content/uploads/2026/12/png-inicio.png 540w, ./wp-content/uploads/2026/12/png-inicio-300x267.png 300w" sizes="(min-width: 768px) 78vw, (max-width: 540px) 100vw, 540px">															</div>
 				</div>
 				</div>
 					</div>
