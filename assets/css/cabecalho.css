@@ -114,11 +114,6 @@
     overflow-y:auto;
 }
 
-#sanare-page-end{
-    height:1px;
-    background:#8C073F;
-}
-
 .sanare-back-to-top:not([hidden]){
     position:fixed;
     right:calc(16px + env(safe-area-inset-right, 0px));
