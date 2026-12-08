@@ -103,3 +103,43 @@
 .elementor-location-header .e--pointer-underline .elementor-item::after{
     border-radius:999px;
 }
+
+:is(#banner, #quemsomos, #servicos, #cirurgias, #equipe, #faq, #contato){
+    scroll-margin-top:calc(var(--sanare-header-height, 76px) + 12px);
+}
+
+.sanare-compact-menu nav{
+    max-height:calc(100vh - var(--sanare-header-height, 76px) - 16px);
+    max-height:calc(100dvh - var(--sanare-header-height, 76px) - 16px);
+    overflow-y:auto;
+}
+
+#sanare-page-end{
+    height:1px;
+    background:#8C073F;
+}
+
+.sanare-back-to-top:not([hidden]){
+    position:fixed;
+    right:calc(16px + env(safe-area-inset-right, 0px));
+    bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index:100;
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#ffcea0;
+    color:#540d2d;
+    box-shadow:0 4px 16px rgba(41,14,16,.28);
+}
+
+.sanare-back-to-top:is(:hover,:focus-visible){
+    background:#fff0e2;
+    color:#540d2d;
+}
+
+.sanare-back-to-top:focus-visible{
+    outline:2px solid white;
+    outline-offset:3px;
+}
