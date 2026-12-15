@@ -676,6 +676,90 @@ a.sanare-pill:focus-visible{
     font-size:16px;
     overflow-wrap:anywhere;
 }
+#equipe-cards .hover-card:has(.sanare-doctor-dialog){
+    cursor:pointer;
+}
+#equipe-cards .sanare-doctor-arrow[aria-haspopup="dialog"]{
+    position:relative;
+}
+#equipe-cards .doctor-arrow-tooltip{
+    position:absolute;
+    bottom:calc(100% + 8px);
+    right:0;
+    padding:6px 10px;
+    border-radius:8px;
+    background:#540d2d;
+    color:white;
+    font-size:13px;
+    white-space:nowrap;
+    visibility:hidden;
+    pointer-events:none;
+}
+#equipe-cards .sanare-doctor-arrow:is(:hover,:focus-visible) .doctor-arrow-tooltip{
+    visibility:visible;
+}
+#equipe-cards .sanare-doctor-dialog{
+    position:fixed;
+    inset:0;
+    width:min(720px, calc(100% - 24px));
+    max-height:calc(100dvh - 32px);
+    margin:auto;
+    padding:56px clamp(24px, 4vw, 40px) 40px;
+    overflow:auto;
+    overscroll-behavior:contain;
+    border:1px solid #D4A580;
+    border-radius:24px;
+    background:#fff7fa;
+    color:#482238;
+    text-align:center;
+    font:400 16px/1.45 "DM Sans", sans-serif;
+}
+#equipe-cards .sanare-doctor-dialog::backdrop{
+    background:rgba(35, 9, 24, .65);
+}
+#equipe-cards .sanare-doctor-dialog svg{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+}
+#equipe-cards .sanare-doctor-dialog .doctor-panel-role{
+    position:static;
+    transform:none;
+    margin:0 auto 12px;
+}
+#equipe-cards .doctor-dialog-close{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:44px;
+    height:44px;
+    border:0;
+    border-radius:50%;
+    background:#f8dce5;
+    color:#8C073F;
+    font-size:24px;
+    cursor:pointer;
+}
+#equipe-cards .doctor-panel-bio{
+    margin:24px 0 26px;
+    padding-inline:4px;
+    text-align:left;
+    font:400 16px/1.5 Inter, sans-serif;
+}
+#equipe-cards .doctor-panel-bio h2{
+    margin:0 0 20px;
+    text-align:center;
+    font:600 20px/1.3 Inter, sans-serif;
+}
+#equipe-cards .doctor-bio-icon{width:30px;height:26px;vertical-align:middle;margin-inline-start:4px;transform:translateY(-3px);}
+#equipe-cards .doctor-panel-bio p{
+    margin:0 0 8px;
+}
+#equipe-cards .doctor-panel-bio p:last-child{
+    margin-bottom:0;
+}
+
 #equipe-cards .doctor-panel-book{
     display:inline-flex;
     gap:10px;
@@ -2054,19 +2138,24 @@ document.addEventListener("DOMContentLoaded", () => {
 				</div>
 				<div class="elementor-element elementor-element-228fe78 elementor-widget elementor-widget-image" data-id="228fe78" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
+															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-1" aria-haspopup="dialog"><span class="doctor-arrow-tooltip" aria-hidden="true">Ver mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
 				</div>
 				</div>
-		<div class="sanare-doctor-panel" id="doutora-detalhes-1">
+		<dialog class="sanare-doctor-dialog" id="doutora-detalhes-1" aria-labelledby="doutora-detalhes-1-titulo">
+    <form method="dialog"><button type="submit" class="doctor-dialog-close" aria-label="Fechar" autofocus>&times;</button></form>
     <p class="doctor-panel-role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3m-12 0h4m6 0h4M10 14v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg> Ginecologista</p>
     <div class="doctor-panel-credentials">
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0m3-6h4m-4 4h4"/></svg> CRM: 11235-PA</p>
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-3 7 4-2 2 3 2-3 4 2-3-7"/></svg> RQE Nº: 6519</p>
     </div>
-    <p class="doctor-panel-label">Especialista em:</p>
-    <ul class="doctor-panel-specialties"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Endoscopia ginecológica</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></svg><span>Uroginecologia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Histeroscopia cirúrgica</span></li></ul>
+    <div class="doctor-panel-bio">
+        <h2 id="doutora-detalhes-1-titulo">Conheça a Dra. Ana Larissa Muniz! <img class="doctor-bio-icon" src="./assets/brand/coracoes-curriculo.svg" width="30" height="26" alt=""></h2>
+        <p>Médica ginecologista e obstetra, com especialização em Ginecologia Minimamente Invasiva, Endometriose e Uroginecologia, a Dra. Ana Larissa é formada pelo Centro Universitário do Pará (CESUPA) e fez residência médica na Maternidade Escola Assis Chateaubriand (MEAC), em Fortaleza.</p>
+        <p>É pós-graduada em Ginecologia Minimamente Invasiva e Uroginecologia pela Beneficência Portuguesa de São Paulo.</p>
+        <p>Atua como médica cooperada da Unimed e integra, como ginecologista, o corpo clínico do Hospital Adventista de Belém.</p>
+    </div>
     <a class="doctor-panel-book" href="https://www.doctoralia.com.br/ana-larissa-muniz/ginecologista/belem-para"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 6 2 2 4-4"/></svg> Agendar consulta <span aria-hidden="true">→</span></a>
-</div>
+</dialog>
 				</div>
 		<div class="elementor-element elementor-element-234775c e-con-full hover-card e-flex elementor-invisible e-con e-child" data-id="234775c" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;background_background&quot;:&quot;classic&quot;}">
 				<div class="elementor-element elementor-element-2823998 elementor-cta--skin-classic elementor-animated-content elementor-widget elementor-widget-call-to-action" data-id="2823998" data-element_type="widget" data-e-type="widget" data-widget_type="call-to-action.default">
@@ -2086,19 +2175,24 @@ document.addEventListener("DOMContentLoaded", () => {
 				</div>
 				<div class="elementor-element elementor-element-a72c4ac elementor-widget elementor-widget-image" data-id="a72c4ac" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
+															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-2" aria-haspopup="dialog"><span class="doctor-arrow-tooltip" aria-hidden="true">Ver mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
 				</div>
 				</div>
-		<div class="sanare-doctor-panel" id="doutora-detalhes-2">
+		<dialog class="sanare-doctor-dialog" id="doutora-detalhes-2" aria-labelledby="doutora-detalhes-2-titulo">
+    <form method="dialog"><button type="submit" class="doctor-dialog-close" aria-label="Fechar" autofocus>&times;</button></form>
     <p class="doctor-panel-role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3m-12 0h4m6 0h4M10 14v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg> Ginecologista</p>
     <div class="doctor-panel-credentials">
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0m3-6h4m-4 4h4"/></svg> CRM: 6381-PA</p>
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-3 7 4-2 2 3 2-3 4 2-3-7"/></svg> RQE Nº: 2447</p>
     </div>
-    <p class="doctor-panel-label">Especialista em:</p>
-    <ul class="doctor-panel-specialties"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z"/></svg><span>Patologia da mama</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Histeroscopia cirúrgica</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 16 8l3 3L7 23Zm12-12 4-4a2 2 0 0 1 3 3l-4 4M5 19l2 2"/></svg><span>Cirurgia por videolaparoscopia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Histeroscopia diagnóstica</span></li></ul>
+    <div class="doctor-panel-bio">
+        <h2 id="doutora-detalhes-2-titulo">Conheça a Dra. Cibele Navega! <img class="doctor-bio-icon" src="./assets/brand/coracoes-curriculo.svg" width="30" height="26" alt=""></h2>
+        <p>Com título de especialista em Ginecologia e Obstetrícia e em Endoscopia Ginecológica, ambos pela FEBRASGO, a Dra. Cibele Navega possui ampla experiência na assistência à saúde da mulher e em cirurgias ginecológicas minimamente invasivas.</p>
+        <p>Com formação na área de Mastologia pelo Hospital Pérola Byington, em São Paulo, atualmente cursa pós-graduação em Cirurgia Robótica pelo Hospital Israelita Albert Einstein.</p>
+        <p>Médica militar, com experiência em missões humanitárias, concilia sua atuação na Força Aérea Brasileira com a prática clínica e cirúrgica na medicina privada.</p>
+    </div>
     <a class="doctor-panel-book" href="https://www.doctoralia.com.br/cibele-cristina-bittencourt-navega/ginecologista/belem-para"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 6 2 2 4-4"/></svg> Agendar consulta <span aria-hidden="true">→</span></a>
-</div>
+</dialog>
 				</div>
 		<div class="elementor-element elementor-element-68573f8 e-con-full hover-card e-flex elementor-invisible e-con e-child" data-id="68573f8" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;background_background&quot;:&quot;classic&quot;}">
 				<div class="elementor-element elementor-element-5b97e0a elementor-cta--skin-classic elementor-animated-content elementor-widget elementor-widget-call-to-action" data-id="5b97e0a" data-element_type="widget" data-e-type="widget" data-widget_type="call-to-action.default">
@@ -2118,19 +2212,25 @@ document.addEventListener("DOMContentLoaded", () => {
 				</div>
 				<div class="elementor-element elementor-element-bda6991 elementor-widget elementor-widget-image" data-id="bda6991" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
 				<div class="elementor-widget-container">
-															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
+															<button type="button" class="sanare-doctor-arrow" aria-label="Ver informações da médica" aria-expanded="false" aria-controls="doutora-detalhes-3" aria-haspopup="dialog"><span class="doctor-arrow-tooltip" aria-hidden="true">Ver mais</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></button>															</div>
 				</div>
 				</div>
-		<div class="sanare-doctor-panel" id="doutora-detalhes-3">
+		<dialog class="sanare-doctor-dialog" id="doutora-detalhes-3" aria-labelledby="renata-bio-title">
+    <form method="dialog">
+        <button type="submit" class="doctor-dialog-close" aria-label="Fechar" autofocus>&times;</button>
+    </form>
     <p class="doctor-panel-role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3m-12 0h4m6 0h4M10 14v2a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/></svg> Ginecologista</p>
     <div class="doctor-panel-credentials">
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0m3-6h4m-4 4h4"/></svg> CRM: 10515-PA</p>
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-3 7 4-2 2 3 2-3 4 2-3-7"/></svg> RQE Nº: 6763</p>
     </div>
-    <p class="doctor-panel-label">Especialista em:</p>
-    <ul class="doctor-panel-specialties"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 16 8l3 3L7 23Zm12-12 4-4a2 2 0 0 1 3 3l-4 4M5 19l2 2"/></svg><span>Cirurgia ginecológica</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M7 15a5 5 0 1 1 10 0v4a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4Z"/></svg><span>Obstetrícia</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Histeroscopia cirúrgica</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg><span>Endoscopia ginecológica</span></li></ul>
+    <div class="doctor-panel-bio">
+        <h2 id="renata-bio-title">Conheça a Dra. Renata Mendes! <img class="doctor-bio-icon" src="./assets/brand/coracoes-curriculo.svg" width="30" height="26" alt=""></h2>
+        <p>Ginecologista e obstetra, com título de especialista em Endoscopia Ginecológica pela Febrasgo, a Dra. Renata também atua na formação de novos profissionais e no fortalecimento da ginecologia e obstetrícia no Pará.</p>
+        <p>É preceptora da residência médica de Ginecologia e Obstetrícia da Santa Casa do Pará, professora do curso de Medicina da Universidade do Estado do Pará (UEPA) e diretora administrativa da Associação Paraense de Ginecologia e Obstetrícia (APGO).</p>
+    </div>
     <a class="doctor-panel-book" href="https://www.doctoralia.com.br/renata-gama-mendes/ginecologista/belem-para?utm_campaign=706680&amp;utm_medium=link&amp;utm_source=widget&amp;utm_term=instagram-profile-link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 6 2 2 4-4"/></svg> Agendar consulta <span aria-hidden="true">→</span></a>
-</div>
+</dialog>
 				</div>
 					</div>
 				</div>
@@ -3113,6 +3213,18 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/teste.medicalshopping.com
 for (const button of document.querySelectorAll('#equipe-cards button.sanare-doctor-arrow')) {
     const card = button.closest('.hover-card');
     const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (panel instanceof HTMLDialogElement) {
+        card.addEventListener('click', (event) => {
+            if (panel.open || panel.contains(event.target)) return;
+            panel.showModal();
+            button.setAttribute('aria-expanded', 'true');
+        });
+        panel.addEventListener('close', () => {
+            button.setAttribute('aria-expanded', 'false');
+            button.focus({preventScroll:true});
+        });
+        continue;
+    }
     const setOpen = (open) => {
         button.setAttribute('aria-expanded', String(open));
         card.classList.toggle('doctor-panel-open', open);
